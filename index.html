@@ -1,50 +1,595 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
+<html lang="pt-BR"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CRESCIDADE – em construção</title>
-<meta name="description" content="CRESCIDADE – A Cidade dos Sentidos e da Autonomia. A visita virtual está sendo atualizada.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CRESCIDADE – Visita</title>
+<meta name="description" content="Visite a CRESCIDADE, a mini cidade dos sentidos e da autonomia, em Criciúma: passeio em vídeo, visita guiada e maquete 3D.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Nunito+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap">
 <style>
-:root{--laranja:#ee6a1f;--azul:#1e2b5c;--fundo:#fffaf2;--texto:#3c4361}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%}
-body{background:var(--fundo);color:var(--azul);font:17px/1.55 "Nunito Sans",Arial,sans-serif;display:flex;flex-direction:column;min-height:100vh}
-.faixa{display:flex;height:10px}.faixa i{flex:1}
-.faixa i:nth-child(1){background:#e2412f}.faixa i:nth-child(2){background:#f08a1c}.faixa i:nth-child(3){background:#f4b81c}.faixa i:nth-child(4){background:#2f9a48}.faixa i:nth-child(5){background:#2e6fd0}
-main{flex:1;display:flex;align-items:center;justify-content:center;padding:48px 22px}
-.card{max-width:640px;width:100%;text-align:center}
-.cone{width:96px;height:96px;margin:0 auto 22px}
-h1{margin:0;font:900 clamp(46px,12vw,84px)/0.95 Nunito,Arial,sans-serif;color:var(--laranja);letter-spacing:-.01em}
-.sub{margin:8px 0 0;font:800 clamp(19px,4.6vw,26px)/1.2 Nunito,Arial,sans-serif;color:var(--azul)}
-.aviso{margin:30px auto 0;padding:22px 24px;border-radius:18px;background:var(--azul);color:#fff;max-width:520px}
-.aviso b{display:block;font:900 clamp(22px,5.6vw,30px)/1.15 Nunito,Arial,sans-serif;color:#ffb35c;margin-bottom:6px}
-.aviso p{margin:0;font-size:17px}
-.mais{margin:24px 0 0;color:var(--texto)}
-footer{padding:22px;text-align:center;font-size:14px;color:var(--texto);border-top:1px solid #eadfcd}
-footer b{color:var(--azul)}
+/* VOICE: alegre e claro, como um passeio de escola; poucos textos, muita imagem.
+   IDEA: um "passeio guiado" da CRESCIDADE – cada render é uma parada, com o "você está aqui" na planta.
+   PICTURE: a parada atual em tela grande, andando devagar (efeito câmera), com a planta embaixo.
+   COLOUR and TYPE: preto e bronze das placas do projeto + as cinco cores dos sentidos; Lora (das placas) + Nunito Sans.
+   LAYOUT: abertura com render cheio → visita (faixa escura, tipo cinema) → maquete 3D → o que tem na cidade → ficha e créditos. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfaf6,#151514);--paper:light-dark(#f2eee5,#1f1e1c);--ink:light-dark(#1d1c1a,#efe9de);--muted:light-dark(#68625a,#a9a296);
+ --line:light-dark(#ddd5c6,#34322e);--bronze:light-dark(#9a6b33,#d4a266);--night:#171614;--cream:#f4ecdc;
+ --ver:#d9413a;--ouvir:#ef8a1f;--tocar:#f2b72a;--cheirar:#2f9a48;--saborear:#2e6fd0;
+ --serif:"Lora",Georgia,serif;--sans:"Nunito Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 var(--sans);overflow-x:clip;
+ padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.2vw,46px)}
+p{margin:0}
+a{color:inherit}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lede{color:var(--muted);max-width:62ch;margin-top:12px;font-size:17px}
+.senses{display:flex;height:6px}.senses i{flex:1}
+.senses i:nth-child(1){background:var(--ver)}.senses i:nth-child(2){background:var(--ouvir)}.senses i:nth-child(3){background:var(--tocar)}.senses i:nth-child(4){background:var(--cheirar)}.senses i:nth-child(5){background:var(--saborear)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;font:800 15px/1 var(--sans);padding:0 20px;border-radius:999px;border:0;cursor:pointer;text-decoration:none}
+.btn.solid{background:var(--cream);color:#1d1c1a}.btn.line{background:rgba(0,0,0,.25);color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--tocar);outline-offset:3px}
+
+/* topo */
+.bar{position:fixed;inset:0 0 auto;z-index:30;padding-top:env(safe-area-inset-top,0px);transition:background .3s}
+.bar .in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px max(5vw,16px);max-width:none}
+.bar.solid{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{font:700 18px var(--serif);letter-spacing:.04em;color:#fff;text-decoration:none}
+.bar.solid .logo,.bar.solid nav a{color:var(--ink)}
+.bar nav{display:flex;gap:20px;flex-wrap:wrap}.bar nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+@media(max-width:800px){.bar nav a:not(.k){display:none}}
+
+/* abertura */
+@media(min-width:641px) and (max-height:700px){.hero .in{padding-top:66px!important;padding-bottom:22px!important}.hero h1{font-size:clamp(44px,15vh,96px)!important}.hero .sub{font-size:21px!important;margin-top:4px!important}.hero p.t{margin:8px 0 14px!important;font-size:16px!important;max-width:62ch!important;line-height:1.45}.hero .facts{margin-top:14px!important}.hero::after{background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.6) 45%,rgba(0,0,0,.1) 95%),linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 28%,rgba(0,0,0,.5))!important}}
+.hero{position:relative;min-height:min(94vh,860px);display:flex;align-items:flex-end;color:#fff;background:var(--night);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:drift 30s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.5%,1%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,0) 62%),linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 28%,rgba(0,0,0,.15) 52%,rgba(0,0,0,.8))}
+.hero .in{position:relative;z-index:1;width:100%;padding:calc(84px + env(safe-area-inset-top,0px)) max(5vw,16px) clamp(36px,6vw,72px)}
+.hero h1{font-size:clamp(52px,10vw,124px);letter-spacing:.01em;line-height:.95}
+.hero .sub{font:500 italic clamp(19px,2.4vw,28px) var(--serif);color:#f2d3a6;margin-top:8px}
+.hero p.t{max-width:52ch;margin:16px 0 24px;font-size:clamp(16px,1.6vw,19px);opacity:.93}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.facts{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:wrap;margin-top:34px;font-size:14px;opacity:.92}
+.facts b{display:block;font:700 clamp(24px,3vw,32px)/1.05 var(--serif)}
+
+/* visita */
+.tour{background:var(--night);color:#efe9de}
+.tour .lede{color:#b9b1a4}
+.tour .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.player{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:1290/929;max-height:78vh;margin:0 auto;width:min(100%,calc(78vh * 1.389))}
+.player img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease}
+.player img.on{opacity:1}
+.player img.kb{animation:kb var(--d,7s) linear forwards}
+@keyframes kb{from{transform:scale(var(--s0,1.0)) translate(0,0)}to{transform:scale(var(--s1,1.12)) translate(var(--tx,0),var(--ty,0))}}
+.player:fullscreen{max-height:none;width:100%;border-radius:0;aspect-ratio:auto}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:60px clamp(14px,3vw,28px) 70px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.72));pointer-events:none}
+.cap small{display:block;font-weight:800;font-size:13px;color:#f2d3a6}
+.cap h3{font-size:clamp(22px,3.2vw,38px);color:#fff}
+.cap p{max-width:60ch;color:#e6dfd2;margin-top:6px;font-size:clamp(14px,1.5vw,17px)}
+.ctrl{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:6px;padding:8px clamp(8px,2vw,16px) 10px}
+.ctrl button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:rgba(20,20,18,.55);color:#fff;cursor:pointer;display:grid;place-items:center}
+.ctrl button svg{width:20px;height:20px}
+.ctrl .count{font:700 13px var(--sans);color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 4px}
+.ctrl .rbtn{width:auto;border-radius:999px;padding:0 14px;font:800 13px var(--sans)}
+.ctrl .rbtn[aria-pressed=false]{background:rgba(255,255,255,.85);color:#1d1c1a}
+.tl{flex:1;display:flex;gap:3px;height:44px;align-items:center;cursor:pointer}
+.tl span{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden;position:relative}
+.tl span i{position:absolute;inset:0;width:0;background:#fff}
+.tl span.done i{width:100%}
+@media(max-width:600px){.cap{padding-bottom:62px}.cap p{display:none}.ctrl .fs{display:none}.ctrl .rbtn{padding:0 10px}.ctrl .count{display:none}}
+.vwrap{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9;max-height:78vh;margin:0 auto;width:min(100%,calc(78vh * 1.778))}
+.vwrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.vmodal{position:absolute;inset:0;z-index:7;background:#000;display:flex;align-items:center;justify-content:center}
+.vmodal video{width:100%;height:100%;object-fit:contain}
+.vmodal button{position:absolute;right:12px;top:12px;z-index:2;min-height:42px;border:0;border-radius:999px;padding:0 16px;background:#f4ecdc;color:#1d1c1a;font:800 14px var(--sans);cursor:pointer}
+.below{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:18px}
+.mapwrap{position:relative;border-radius:10px;overflow:hidden;background:#e9ece0}
+.mapwrap img{display:block;width:100%;height:auto}
+.dot{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:#1d1c1a;color:#fff;font:800 10px/1 var(--sans);display:grid;place-items:center;cursor:pointer;padding:0;z-index:2;font-variant-numeric:tabular-nums}
+.dot.on{background:var(--ver);transform:translate(-50%,-50%) scale(1.25);z-index:3}
+.cone{position:absolute;width:130px;height:130px;transform:translate(-50%,-50%);pointer-events:none;z-index:1;transition:left .8s,top .8s}
+.cone svg{width:100%;height:100%;transition:transform .8s}
+.allview{position:absolute;inset:0;border:4px solid var(--ver);border-radius:10px;pointer-events:none;opacity:0;transition:opacity .5s}
+.allview.on{opacity:1}
+.mapscroll{overflow-x:auto;border-radius:10px;scrollbar-width:thin}
+@media(max-width:600px){.mapwrap{width:760px}.dot{width:22px;height:22px;font-size:9px}.cone{width:90px;height:90px}}
+.legend{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px;color:#b9b1a4}
+
+/* casa do autista */
+.casa{background:light-dark(#dfe9e1,#1b2620)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center;margin-top:24px}
+.cgrid img,.trio img{display:block;width:100%;border-radius:12px;object-fit:cover}
+.cgrid img{aspect-ratio:4/3}.cgrid p{font-size:17.5px;margin-bottom:14px;max-width:56ch}
+.cgrid ul{margin:0;padding:0;list-style:none}.cgrid li{padding:10px 0;border-top:1px solid light-dark(#b9ccbd,#34473b)}.cgrid li b{font-family:var(--serif)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}.trio figure{margin:0}.trio img{aspect-ratio:4/3}.trio figcaption{margin-top:8px;font-size:15px}
+@media(max-width:760px){.cgrid{grid-template-columns:minmax(0,1fr)}.trio{grid-template-columns:minmax(0,1fr)}}
+.frase{font:500 italic clamp(21px,2.6vw,30px)/1.35 var(--serif);max-width:34em;margin:34px 0 0}
+/* maquete */
+.fig3d{position:relative;height:min(78vh,720px);min-height:420px;border-radius:14px;overflow:hidden;background:linear-gradient(#bcd9ef,#e8f1f6);margin-top:26px}
+.fig3d canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none}
+.views{position:absolute;left:12px;right:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;z-index:3}
+.views button{min-height:40px;font:700 14px var(--sans);border:0;border-radius:999px;padding:0 14px;background:rgba(255,255,255,.88);color:#1d1c1a;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.views button[aria-pressed=true]{background:#1d1c1a;color:#fff}
+.load3d{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;color:#3d4a55;z-index:2;text-align:center;padding:20px}
+.lbls{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.lbl{position:absolute;transform:translate(-50%,-100%);font:800 12px var(--sans);background:#1d1c1a;color:#fff;padding:4px 9px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.lbl::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:8px;background:#1d1c1a;transform:translateX(-50%)}
+.phc{position:absolute;right:12px;bottom:12px;z-index:4;width:min(300px,46%);padding:0;border:0;border-radius:12px;overflow:hidden;background:#1d1c1a;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:left;animation:phin .5s ease}
+.phcO{display:block;width:100%;padding:0;border:0;background:none;color:inherit;cursor:pointer;text-align:left}
+.phcX{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(20,20,18,.75);color:#fff;font:800 16px var(--sans);cursor:pointer;display:grid;place-items:center}
+.phcX:hover{background:#d9413a}
+.phc img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.phc span{display:block;padding:8px 12px 10px}.phc small{display:block;font-size:12px;color:#f2d3a6;font-weight:700}.phc b{font:700 16px var(--serif)}
+@keyframes phin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.phbig{position:absolute;inset:0;z-index:6;background:#000}.phbig img{width:100%;height:100%;object-fit:contain}
+.phbig button{position:absolute;right:12px;top:12px;min-height:42px;border:0;border-radius:999px;padding:0 16px;background:#f4ecdc;color:#1d1c1a;font:800 14px var(--sans);cursor:pointer}
+@media(max-width:600px){.phc{width:52%}.phc span{padding:6px 9px}.phc b{font-size:14px}}
+.sair{position:absolute;left:12px;bottom:12px;z-index:5;min-height:46px;border:0;border-radius:999px;padding:0 18px;background:#d9413a;color:#fff;font:800 15px var(--sans);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.hint3d{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(20,20,18,.66);color:#fff;font-size:13px;padding:6px 12px;border-radius:999px;z-index:3;white-space:nowrap;pointer-events:none}
+@media(max-width:600px){.lbl{font-size:10.5px;padding:3px 7px}.hint3d{display:none}}
+
+/* equipamentos */
+.eq{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 28px;margin-top:28px;padding:0;list-style:none}
+.eq li{display:grid;grid-template-columns:18px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.eq b{font:700 18px var(--serif);display:block}
+.eq span{color:var(--muted);font-size:14.5px}
+.lbl.dst{background:#17613a}.lbl.dst::after{background:#17613a}
+.eq .n{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font:800 12px var(--sans);color:#fff;background:var(--c,#1d1c1a);margin-top:5px}
+
+/* ficha */
+.ficha{background:var(--paper)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);margin-top:26px;align-items:start}
+@media(max-width:820px){.fgrid{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+td{padding:11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--muted);width:42%;padding-right:12px}
+td:last-child{font-weight:600}
+.credit h3{font-size:22px;margin:0 0 8px}
+.credit ul{list-style:none;padding:0;margin:0 0 20px;columns:2;column-gap:20px}
+.credit li{padding:3px 0;break-inside:avoid}
+.credit p{color:var(--muted);margin-bottom:6px}
+.foot{background:var(--night);color:#a9a296;font-size:14px;padding:22px max(5vw,16px) calc(22px + env(safe-area-inset-bottom,0px))}
+.foot .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot b{color:#f4ecdc}
+@media(max-width:700px){.sair{bottom:auto;top:66px}.views{flex-wrap:nowrap;overflow-x:auto;left:0;right:0;padding:0 12px 8px;scrollbar-width:none}.views button{flex:none}.hero::after{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.1) 16%,rgba(0,0,0,.62) 38%,rgba(0,0,0,.86))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
-</head>
-<body>
-<div class="faixa" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-<main>
-  <div class="card">
-    <svg class="cone" viewBox="0 0 96 96" aria-hidden="true">
-      <path d="M38 14h20l20 64H18z" fill="#ee6a1f"/>
-      <path d="M33 31h30l4 13H29zM26 54h44l4 13H22z" fill="#fff"/>
-      <rect x="10" y="76" width="76" height="9" rx="4" fill="#1e2b5c"/>
-    </svg>
-    <h1>CRESCIDADE</h1>
-    <p class="sub">A Cidade dos Sentidos e da Autonomia</p>
-    <div class="aviso" role="status">
-      <b>Em construção</b>
-      <p>A visita virtual da mini cidade está sendo atualizada com as novas imagens e o passeio em vídeo. Volte em breve!</p>
-    </div>
-    <p class="mais">Projeto de Extensão de Arquitetura e Urbanismo da ESUCRI, em parceria com a Prefeitura de Criciúma.</p>
+</head><body>
+
+<div class="bar" id="bar"><div class="in">
+ <a class="logo" href="#inicio">CRESCIDADE</a>
+ <nav><a class="k" href="#filme">Filme</a><a class="k" href="#casa">Casa do Autista</a><a href="#visita">Visita</a><a href="#maquete">Maquete 3D</a><a href="#cidade">A cidade</a><a href="#ficha">Ficha técnica</a></nav>
+</div></div>
+
+<header class="hero" id="inicio">
+ <img src="img/r23.jpg" alt="Vista do alto da CRESCIDADE: a rua do oito, o Terminal com o ônibus, a Prefeitura, os Bombeiros e a Unidade de Saúde">
+ <div class="in">
+  <h1>CRESCIDADE</h1>
+  <div class="sub">A Cidade dos Sentidos e da Autonomia</div>
+  <p class="t">Uma mini cidade na Praça Vereador Aloysius Back, em Criciúma, para as crianças das escolas municipais viverem a rotina urbana com autonomia, segurança e todos os sentidos. Venha passear com a gente.</p>
+  <div class="ctas"><a class="btn solid" href="#filme" id="goFilm">▶ Assistir ao passeio</a><a class="btn line" href="#visita" id="goTour">Visita guiada</a><a class="btn line" href="#maquete">Explorar em 3D</a></div>
+  <div class="facts"><div><b>4.905 m²</b>de praça</div><div><b>~300 m</b>de ruas em oito</div><div><b>5</b>árvores preservadas</div><div><b>6 a 12</b>anos</div></div>
+ </div>
+</header>
+<div class="senses"><i></i><i></i><i></i><i></i><i></i></div>
+
+<section class="band tour film" id="filme"><div class="in">
+ <div class="head"><div><h2>O passeio em vídeo</h2><p class="lede">Um passeio por todos os pontos da CRESCIDADE: da entrada à CASAN, passando pela Casa do Autista. Imagens geradas com IA a partir do projeto do Grupo E.</p></div></div>
+ <div class="vwrap"><video id="filmV" src="video/passeio.mp4" poster="img/poster.jpg" controls playsinline preload="metadata"></video></div>
+</div></section>
+<section class="band tour" id="visita" style="padding-top:0"><div class="in">
+ <div class="head">
+  <div><h2>Visita guiada</h2><p class="lede">Do portão até a CASAN, parada por parada. Aperte o play e assista, ou avance no seu ritmo. A planta mostra onde você está e para onde está olhando.</p></div>
+ </div>
+ <div class="player" id="player">
+  <img id="imA" alt=""><img id="imB" alt="">
+  <div class="cap"><small id="cK"></small><h3 id="cT"></h3><p id="cP"></p></div>
+  <div class="ctrl">
+   <button type="button" id="bPrev" aria-label="Parada anterior"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+   <button type="button" id="bPlay" aria-label="Reproduzir"><svg viewBox="0 0 24 24" fill="currentColor"><path id="pIco" d="M7 4v16l13-8z"/></svg></button>
+   <button type="button" id="bNext" aria-label="Próxima parada"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+   <div class="tl" id="tl" role="slider" aria-label="Linha do tempo da visita" tabindex="0"></div>
+   <span class="count" id="cnt"></span>
+   <button type="button" class="fs" id="bFs" aria-label="Tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   </div>
-</main>
-<footer><b>Grupo E</b> · Faculdades ESUCRI · Criciúma · 2026</footer>
-</body>
-</html>
+ </div>
+ <div class="below">
+  <div class="mapscroll" id="ms"><div class="mapwrap" id="map"><img src="img/plan.jpg" alt="Planta da CRESCIDADE vista de cima, com as paradas da visita"><div class="allview" id="allv"></div></div></div>
+  <div class="legend"><span>Toque num número da planta para ir direto à parada. Setas do teclado também funcionam.</span><span id="dur"></span></div>
+ </div>
+</div></section>
+
+<section class="band casa" id="casa"><div class="in">
+ <h2>Casa do Autista: um lugar feito para parar</h2>
+ <div class="cgrid"><img src="img/p34.jpg" loading="lazy" alt="Mãe e filho de mãos dadas entrando na casa, na rua de chegada, ao lado de um ipê-amarelo">
+  <div><p>Uma cidade é feita de estímulos: buzina, conversa, fila, gente passando. Para uma criança autista, pode ser demais. Esta casa nasceu do olhar de uma mãe atípica, e cada detalhe tem um propósito.</p>
+  <ul><li><b>Paredes acolchoadas</b>, que protegem sem julgar</li><li><b>Uma toca</b>, para pausar o excesso de estímulos</li><li><b>Um balanço</b>, para reorganizar o corpo</li><li><b>Colunas de bolhas, luz indireta e teto estrelado</b>, para a calma voltar pelo olhar</li></ul></div></div>
+ <div class="trio"><figure><img src="img/p50.jpg" loading="lazy" alt="Menina no balanço da sala sensorial, sob o teto estrelado"><figcaption>O balanço e o teto estrelado</figcaption></figure><figure><img src="img/p51.jpg" loading="lazy" alt="Menino e acompanhante na sala sensorial"><figcaption>A toca, com espaço para quem acompanha</figcaption></figure><figure><img src="img/p41.jpg" loading="lazy" alt="Sala de espera com poltronas e copa"><figcaption>A sala de espera, uma rede de apoio para mães, famílias e professores</figcaption></figure></div>
+ <p class="frase">A criança pode sair do percurso, se regular e voltar quando quiser. Ninguém precisa ir embora da visita para ficar bem.</p>
+</div></section>
+
+<section class="band" id="maquete"><div class="in">
+ <h2>A maquete em 3D</h2>
+ <p class="lede">O modelo do SketchUp, inteiro. Arraste para girar, use dois dedos ou a rodinha para aproximar. “Passeio pelas ruas” abre o vídeo do passeio; em “Caminhar em 3D”, você anda pelo oito na altura de uma criança e pode olhar em volta.</p>
+ <div class="fig3d" id="fig3d">
+  <div class="views" id="views">
+   <button type="button" data-v="geral" aria-pressed="true">Vista geral</button>
+   <button type="button" data-v="entrada" aria-pressed="false">Entrada</button>
+   <button type="button" data-v="casa" aria-pressed="false">Casa do Autista</button>
+   <button type="button" id="bFilm" aria-pressed="false">Passeio pelas ruas</button>
+   <button type="button" data-v="passeio" aria-pressed="false">Caminhar em 3D</button>
+   <button type="button" id="bLbl" aria-pressed="true">Nomes</button>
+  </div>
+  <div class="vmodal" id="vmodal" hidden><video id="vmV" playsinline controls preload="none" poster="img/poster.jpg"></video><button type="button" id="vmX">✕ Voltar à maquete</button></div>
+  <div class="lbls" id="lbls"></div>
+  <div class="load3d" id="load3d">Carregando a maquete…</div>
+  <div class="phc" id="phc" hidden><button type="button" class="phcO" id="phcO" aria-label="Abrir a imagem grande"><img id="phcI" alt=""><span><small>Como fica de verdade</small><b id="phcT"></b></span></button><button type="button" class="phcX" id="phcX" aria-label="Fechar a imagem">✕</button></div>
+  <div class="phbig" id="phbig" hidden><img id="phbI" alt=""><button type="button" id="phbX">✕ Voltar ao passeio</button></div>
+  <button type="button" class="sair" id="sair" hidden>✕ Sair da caminhada</button>
+  <div class="hint3d" id="hint3d">Arraste para girar · role para aproximar</div>
+ </div>
+</div></section>
+
+<section class="band" id="cidade" style="padding-top:0"><div class="in">
+ <h2>O que tem na cidade</h2>
+ <p class="lede">Cada edificação tem fachada na medida da criança e interior acessível aos adultos, para que todos descubram a cidade juntos.</p>
+ <ul class="eq" id="eq"></ul>
+</div></section>
+
+<section class="band ficha" id="ficha"><div class="in">
+ <h2>Ficha técnica</h2>
+ <div class="fgrid">
+  <table><tbody>
+   <tr><td>Local</td><td>Praça Vereador Aloysius Back, Bairro Brasília, Criciúma/SC</td></tr>
+   <tr><td>Terreno</td><td>4.905 m² (160,30 × 30,60 m)</td></tr>
+   <tr><td>Desnível</td><td>1,20 m</td></tr>
+   <tr><td>Árvores preservadas</td><td>5</td></tr>
+   <tr><td>Área construída</td><td>cerca de 660 m² (≈13% do terreno)</td></tr>
+   <tr><td>Vias internas (oito)</td><td>cerca de 300 m, com 3,0 m de largura</td></tr>
+   <tr><td>Público</td><td>crianças de 6 a 12 anos das escolas municipais</td></tr>
+   <tr><td>Escala</td><td>fachada infantil (3,0–4,5 m), interior adulto (pé-direito 2,60 m, portas 1,00 × 2,10 m, balcão duplo 0,80/0,60 m)</td></tr>
+  </tbody></table>
+  <div class="credit">
+   <h3>Projeto e concepção · Grupo E</h3>
+   <ul><li>Érica Blauth</li><li>Fabrícia Mendes</li><li>Felipe Lopes Longaretti</li><li>Laertes Ribeiro de Oliveira Junior</li><li>Lidia Hadassa Bezerra de Azevedo</li><li>Luísa Barcarolo Trevizan</li><li>Thiago Fabiano Góss</li><li>Thiago Manoel Machado</li></ul>
+   <h3>Coordenação</h3><p>Prof. Arq. Jamile Rosane Zanette Antônio</p>
+   <h3 style="margin-top:16px">Instituição</h3><p>Faculdades ESUCRI · Arquitetura e Urbanismo<br>Projeto de Extensão CRESCIDADE – Cidadania através da arquitetura</p>
+   <h3 style="margin-top:16px">Parceria</h3><p>Prefeitura Municipal de Criciúma</p>
+  </div>
+ </div>
+</div></section>
+<div class="senses"><i></i><i></i><i></i><i></i><i></i></div>
+<footer class="foot"><div class="in"><span><b>CRESCIDADE</b> · A Cidade dos Sentidos e da Autonomia · 2026</span><span>“O que a criança aprende ao vivenciar este espaço?”</span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+/* barra do topo */
+const bar=$('bar');const onS=()=>bar.classList.toggle('solid',scrollY>8);addEventListener('scroll',onS,{passive:true});onS();
+
+/* paradas: imagem, capítulo, título, texto, posição (m, y = norte) e direção do olhar */
+const P=[["p33", "Do alto", "A CRESCIDADE no bairro", "Uma praça que vira mini cidade, com as ruas em forma de oito.", null],
+ ["r14", "Chegada", "Portão Bem-vindos", "A turma desce do ônibus na calçada e entra pelo portão de madeira.", [-0.5, 49, 1, 0]],
+ ["r15", "Chegada", "Ponto de ônibus", "O abrigo tem o mapa das linhas e os horários: a primeira lição é aprender a ler a cidade.", [-0.5, 55, 1, 0]],
+ ["p26", "Entrada", "Caminho Arco-Íris", "Um pergolado com piso colorido: siga as cores e descubra a cidade.", [8, 49, 1, 0]],
+ ["p45", "Entrada", "A praça de entrada", "À sombra das árvores preservadas, bancos e o pórtico da CRESCIDADE.", [16, 51, -0.7, 0.7]],
+ ["r13", "Entrada", "As placas do projeto", "À esquerda, a proposta da mini cidade; à direita, quem fez.", [10, 59, 0, 1]],
+ ["r04", "Entrada", "Casa dos sentidos", "A casa de boas-vindas, no fim do caminho: informações e mapas da visita.", [8, 43, 1, 0.55]],
+ ["r06", "Cidade", "Painel dos sentidos", "Ver, ouvir, tocar, cheirar e saborear: um painel para explorar com o corpo todo.", [30, 53, 0, 1]],
+ ["r11", "Cidade", "Mercado", "Escolher, comparar preços e conferir o troco.", [58, 61.5, -1, -0.25]],
+ ["p34", "Casa do Autista", "Na rua de chegada", "Perto de tudo: a criança sai do percurso, se regula e volta quando quiser.", [47, 61, 1, -0.35]],
+ ["p50", "Casa do Autista", "Sala sensorial", "Toca, balanço, luz indireta e teto estrelado para a calma voltar.", [54.2, 56.2, 0.6, -0.8]],
+ ["p41", "Casa do Autista", "Sala de espera", "Um lugar para quem acompanha: mães, famílias e professores.", [49.8, 54.5, 1, 0.3]],
+ ["p37", "Cidade", "Detran", "Placas, semáforo e faixa, antes de encontrar a rua de casa.", [44, 38, 0.9, 0.4]],
+ ["r03", "Cidade", "A rua do oito", "As ruas em oito, com faixas de pedestre, ligam todas as estações.", [67, 60, 1, -0.5]],
+ ["p47", "Cidade", "Terminal", "Rampa, piso tátil e horários: pegar o ônibus também se aprende.", [65.5, 50, 1, 0.1]],
+ ["p36", "Cidade", "Banco e Polícia", "Saque, depósito e poupança; ao lado, proteção e ajuda.", [88, 46, 0.1, 1]],
+ ["p32", "Cidade", "Unidade de Saúde", "Um lugar para perder o medo e aprender a cuidar do corpo.", [84, 49, 0, -1]],
+ ["r02", "Cidade", "Prefeitura e Bombeiros", "No cruzamento do oito, a Prefeitura e o quartel vermelho.", [79, 55, 1, -0.45]],
+ ["p29", "Cidade", "Prefeitura", "As bandeiras do Brasil, de Santa Catarina e de Criciúma.", [89, 50, 1, 0]],
+ ["p25", "Cidade", "Câmara mirim", "A criança propõe e vota uma melhoria para a cidade.", [99.5, 49.6, 1, 0]],
+ ["r22", "Leste", "Escola", "Uma estação de desafios rápidos, ao lado do pump track.", [152, 64, -1, -0.35]],
+ ["p30", "Leste", "Pump track", "Capacete sempre, siga as setas, um de cada vez nas curvas.", [145, 38, 0.4, 1]],
+ ["p52", "Leste", "Trem do Carvão", "A história de Criciúma, capital do carvão, e o ponto de fotos da visita.", [130, 37, 0.8, 0.6]],
+ ["p42", "Leste", "Bancos das árvores e CASAN", "Pausa à sombra. Ao fundo, a CASAN: de onde vem a água da cidade.", [151, 50, 1, -0.3]],
+ ["p46", "À noite", "Casa e Mercado à noite", "A rua de chegada iluminada.", [49, 61.5, -1, -0.3]],
+ ["p27", "À noite", "Prefeitura e Bombeiros à noite", "O cruzamento do oito no fim do dia.", [85, 52, 1, -0.2]],
+ ["p40", "À noite", "A praça iluminada", "A CRESCIDADE acesa no meio do bairro.", null]];
+const DUR=7000;
+const RL=new Set(P.map(p=>p[0]));
+const src=id=>'img/'+id+'.jpg';
+window.TOUR=P;window.TOUR_RL=RL;
+const pos=(x,y)=>[Math.min(.985,Math.max(.015,(x+1)/174.3)),Math.min(.97,Math.max(.03,(600-(y-49.87)/58.1*1200-250)/700))];
+const KB=[[1,1.12,'-2%','-1%'],[1.12,1,'0','0'],[1,1.1,'2%','-1.5%'],[1.02,1.14,'-1%','1.5%']];
+let cur=0,playing=false,t0=0,elapsed=0,raf=0,front=$('imA'),back=$('imB');
+const tl=$('tl'),map=$('map');
+tl.innerHTML=P.map(()=>'<span><i></i></span>').join('');
+const segs=[...tl.children];
+let n=0;
+P.forEach((p,i)=>{if(!p[4])return;n++;const [fx,fy]=pos(p[4][0],p[4][1]);const b=document.createElement('button');b.type='button';b.className='dot';b.dataset.i=i;
+ b.style.left=fx*100+'%';b.style.top=fy*100+'%';b.textContent=String(i+1).padStart(2,'0');b.setAttribute('aria-label','Parada '+(i+1)+': '+p[2]);b.onclick=()=>go(i,true);map.append(b)});
+const cone=document.createElement('div');cone.className='cone';cone.innerHTML='<svg viewBox="-50 -50 100 100"><defs><radialGradient id="cg"><stop offset="0" stop-color="#d9413a" stop-opacity=".75"/><stop offset="1" stop-color="#d9413a" stop-opacity="0"/></radialGradient></defs><path d="M0 0 L48 -26 A55 55 0 0 1 48 26 Z" fill="url(#cg)"/></svg>';map.append(cone);
+$('dur').textContent=P.length+' paradas · cerca de '+Math.round(P.length*DUR/60000*2)/2+' min';
+function show(i){
+ const p=P[i];back.src=src(p[0]);back.alt=p[2];
+ const k=KB[i%KB.length];back.style.setProperty('--s0',k[0]);back.style.setProperty('--s1',k[1]);back.style.setProperty('--tx',k[2]);back.style.setProperty('--ty',k[3]);back.style.setProperty('--d',(DUR+1200)+'ms');
+ back.classList.remove('kb');void back.offsetWidth;back.classList.add('kb','on');front.classList.remove('on');[front,back]=[back,front];
+ $('cK').textContent=String(i+1).padStart(2,'0')+' · '+p[1];$('cT').textContent=p[2];$('cP').textContent=p[3];
+ $('cnt').textContent=(i+1)+' / '+P.length;
+ segs.forEach((s,j)=>{s.classList.toggle('done',j<i);s.firstChild.style.width=j<i?'100%':'0'});
+ map.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',+d.dataset.i===i));
+ $('allv').classList.toggle('on',!p[4]);
+ if(p[4]){const [fx,fy]=pos(p[4][0],p[4][1]);cone.hidden=false;cone.style.left=fx*100+'%';cone.style.top=fy*100+'%';cone.firstChild.style.transform='rotate('+Math.atan2(-p[4][3],p[4][2])*180/Math.PI+'deg)'}else cone.hidden=true;
+ const ms=$('ms');if(ms.scrollWidth>ms.clientWidth){const fx=p[4]?pos(p[4][0],p[4][1])[0]:.5;ms.scrollTo({left:fx*ms.scrollWidth-ms.clientWidth/2,behavior:'smooth'})}
+ const nx=new Image();nx.src=src(P[(i+1)%P.length][0]);
+}
+function go(i,user){cur=(i+P.length)%P.length;elapsed=0;t0=performance.now();show(cur);if(user&&!playing)segs[cur].firstChild.style.width='0'}
+function tick(t){if(!playing)return;elapsed=t-t0;const f=Math.min(1,elapsed/DUR);segs[cur].firstChild.style.width=f*100+'%';
+ if(f>=1){if(cur===P.length-1){setPlay(false);return}go(cur+1)}raf=requestAnimationFrame(tick)}
+function setPlay(v){playing=v;$('pIco').setAttribute('d',v?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4v16l13-8z');$('bPlay').setAttribute('aria-label',v?'Pausar':'Reproduzir');
+ cancelAnimationFrame(raf);if(v){if(cur===P.length-1&&elapsed>=DUR)go(0);t0=performance.now()-elapsed;raf=requestAnimationFrame(tick)}
+ document.querySelectorAll('.player img.kb').forEach(im=>im.style.animationPlayState=v?'running':'paused')}
+$('bPlay').onclick=()=>setPlay(!playing);
+$('bNext').onclick=()=>go(cur+1,true);$('bPrev').onclick=()=>go(cur-1,true);
+tl.onclick=e=>{const r=tl.getBoundingClientRect();go(Math.floor((e.clientX-r.left)/r.width*P.length),true)};
+tl.onkeydown=e=>{if(e.key==='ArrowRight')go(cur+1,true);if(e.key==='ArrowLeft')go(cur-1,true)};
+addEventListener('keydown',e=>{const r=$('player').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||e.target.closest('input,textarea'))return;
+ if(e.key==='ArrowRight'){go(cur+1,true);e.preventDefault()}else if(e.key==='ArrowLeft'){go(cur-1,true);e.preventDefault()}else if(e.key===' '&&!e.target.closest('button')){setPlay(!playing);e.preventDefault()}});
+$('bFs').onclick=()=>{const pl=$('player');try{if(document.fullscreenElement)document.exitFullscreen();else pl.requestFullscreen().catch(()=>{})}catch(_){}};
+$('goTour').addEventListener('click',()=>setTimeout(()=>setPlay(true),600));
+$('goFilm').addEventListener('click',()=>{setPlay(false);setTimeout(()=>{const v=$('filmV');try{const r=v.play();if(r)r.catch(()=>{})}catch(_){}},700)});
+{const m=$('vmodal'),v=$('vmV');
+ $('bFilm').onclick=()=>{if(!v.src.includes('passeio.mp4'))v.src='video/passeio.mp4';m.hidden=false;$('bFilm').setAttribute('aria-pressed','true');try{const r=v.play();if(r)r.catch(()=>{})}catch(_){}};
+ $('vmX').onclick=()=>{v.pause();m.hidden=true;$('bFilm').setAttribute('aria-pressed','false')};
+ v.addEventListener('ended',()=>{m.hidden=true;$('bFilm').setAttribute('aria-pressed','false')});}
+show(0);document.querySelectorAll('.player img.kb').forEach(im=>im.style.animationPlayState='paused');
+
+/* equipamentos */
+const C=['var(--ver)','var(--ouvir)','var(--tocar)','var(--cheirar)','var(--saborear)'];
+window.EQ=[["Ponto de ônibus", "chegada das turmas, com mapa das linhas", 1.8, 55.3, 4.2],
+ ["Portão Bem-vindos", "a entrada", 6, 49, 4.4],
+ ["Caminho Arco-Íris", "pergolado colorido que leva para dentro", 14, 49, 4.8],
+ ["Pórtico CRESCIDADE", "as placas do projeto", 10, 63, 4.4],
+ ["Casa dos sentidos", "recepção, com informações e mapas", 24, 49, 6.2],
+ ["Painel dos sentidos", "ver, ouvir, tocar, cheirar e saborear", 29, 64.5, 3.5],
+ ["Correios", "cartas e encomendas", 39.7, 44, 5.5],
+ ["Mercado", "as compras da casa", 43, 56.1, 6],
+ ["Casa do Autista", "um lugar feito para parar", 55, 54, 6.4],
+ ["Detran", "sinais de trânsito e faixa de pedestre", 50.8, 43.3, 7],
+ ["Farmácia", "balcão duplo, para adulto e criança", 61, 42.4, 5.7],
+ ["Terminal", "os horários dos ônibus", 72, 51, 6.2],
+ ["Unidade de Saúde", "cuidar do corpo", 83, 38.2, 6.4],
+ ["Banco Mirim", "saque, depósito, saldo e poupança", 85.7, 61, 6.4],
+ ["Bombeiros", "segurança e emergência", 94, 39, 10.2],
+ ["Polícia", "proteção e ajuda", 96, 60.7, 7],
+ ["Prefeitura", "quem cuida da cidade, com a Câmara mirim", 101.6, 49.8, 7.2],
+ ["Praça e parquinho", "brincar, com piso emborrachado", 122, 54.5, 5.8],
+ ["Trem do Carvão", "a história de Criciúma e o ponto de fotos", 136, 41, 5],
+ ["Sanitários", "feminino e masculino", 131, 45.7, 6],
+ ["Escola", "desafios rápidos para aprender junto", 139, 56, 7],
+ ["Pump track", "bike, patinete e skate", 149.4, 49.6, 3],
+ ["Ecoponto", "coleta seletiva e reciclagem", 164, 60.3, 5.6],
+ ["CASAN", "a água da cidade", 163.2, 39.5, 9.2]];
+$('eq').innerHTML=EQ.map((e,i)=>`<li><span class="n" style="--c:${C[i%5]}"></span><div><b>${e[0]}</b><span>${e[1]}</span></div></li>`).join('');
+}
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {Sky} from 'three/addons/objects/Sky.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+const fig=document.getElementById('fig3d'),load=document.getElementById('load3d'),lbls=document.getElementById('lbls');
+let started=false,visible=false;
+const io=new IntersectionObserver(es=>{for(const e of es){visible=e.isIntersecting;if(visible&&!started){started=true;init()}}},{rootMargin:'300px'});io.observe(fig);
+/* mundo (m, y = norte, z = altura) -> three (x, z, -y) */
+const W3=(x,y,z)=>new THREE.Vector3(x,z,-y);
+/* ruído procedural para dar textura às superfícies (grama, asfalto, concreto, madeira) */
+const NOISE=`varying vec3 vWP;
+float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*vn(p);p*=2.03;a*=.5;}return s;}`;
+function detail(m,k){
+ const P={grass:[.9,.55,1.0,'vec3(1.08,1.05,.72)'],asphalt:[3.0,.35,.0,'vec3(1.)'],concrete:[2.2,.18,.0,'vec3(1.)'],soil:[1.5,.35,.0,'vec3(1.)'],wood:[6.,.22,.0,'vec3(1.)'],any:[2.,.07,0.,'vec3(1.)']}[k];
+ m.onBeforeCompile=s=>{
+  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <project_vertex>','#include <project_vertex>\nvWP=(modelMatrix*vec4(transformed,1.0)).xyz;');
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+NOISE).replace('#include <color_fragment>',`#include <color_fragment>
+   {vec2 q=vWP.xz*${P[0].toFixed(2)};float n=fbm(q);float g=fbm(q*7.3);
+    float v=1.0+(n-.5)*${(P[1]*2).toFixed(2)}+(g-.5)*${P[1].toFixed(2)};
+    diffuseColor.rgb*=v;
+    ${P[2]>0?`float patchy=smoothstep(.45,.75,fbm(vWP.xz*.07));diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*${P[3]},patchy*.6);`:''}}`);
+ };m.customProgramCacheKey=()=>k;m.needsUpdate=true}
+/* folhagem: textura de cacho de folhas desenhada em canvas */
+function leafTex(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+ for(let i=0;i<70;i++){const a=Math.random()*Math.PI*2,r=Math.random()*95,x=128+Math.cos(a)*r,y=128+Math.sin(a)*r,l=12+Math.random()*16,v=150+Math.random()*105|0;
+  g.save();g.translate(x,y);g.rotate(Math.random()*Math.PI*2);g.fillStyle=`rgb(${v},${v},${v})`;g.beginPath();g.ellipse(0,0,l,l*.45,0,0,Math.PI*2);g.fill();
+  g.strokeStyle='rgba(0,0,0,.25)';g.lineWidth=1;g.beginPath();g.moveTo(-l,0);g.lineTo(l,0);g.stroke();g.restore()}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+function barkMat(){const m=new THREE.MeshStandardMaterial({color:'#6b5544',roughness:1});detail(m,'wood');return m}
+function makeTree(rnd,x,y,z,o,leafMat,bark){
+ const g=new THREE.Group(),h=o.h,cr=o.r;
+ const trunkH=h*o.t;
+ const tg=new THREE.CylinderGeometry(cr*.06,cr*.1,trunkH,10,4);tg.translate(0,trunkH/2,0);
+ const parts=[tg];const ends=[];
+ const nb=o.b;for(let i=0;i<nb;i++){const a=i/nb*Math.PI*2+rnd()*.6,el=.55+rnd()*.5,len=cr*(.55+rnd()*.45);
+  const bg=new THREE.CylinderGeometry(cr*.025,cr*.05,len,6);bg.translate(0,len/2,0);
+  const q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(Math.cos(a)*Math.cos(el),Math.sin(el),Math.sin(a)*Math.cos(el)).normalize());
+  const base=new THREE.Vector3(0,trunkH*(.75+rnd()*.25),0);bg.applyQuaternion(q);bg.translate(base.x,base.y,base.z);parts.push(bg);
+  ends.push(base.clone().add(new THREE.Vector3(0,len,0).applyQuaternion(q)))}
+ const tmesh=new THREE.Mesh(mergeG(parts),bark);tmesh.castShadow=tmesh.receiveShadow=true;g.add(tmesh);
+ /* cartões de folhas agrupados em volta das pontas dos galhos, normais apontando para fora da copa */
+ const center=new THREE.Vector3(0,trunkH+(h-trunkH)*.45,0);const N=o.n;const pos=[],nor=[],uv=[],col=[],idx=[];
+ const base=new THREE.Color(o.c[0]),alt=new THREE.Color(o.c[1]);const tmp=new THREE.Color();
+ for(let i=0;i<N;i++){const e=ends[i%ends.length];const p=new THREE.Vector3((rnd()-.5),(rnd()-.35),(rnd()-.5)).normalize().multiplyScalar(cr*.55*Math.cbrt(rnd())).add(e);
+  p.lerp(center,.15);
+  const s=o.s*(.7+rnd()*.6);const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(rnd()*6.3,rnd()*6.3,rnd()*6.3));
+  const nrm=p.clone().sub(center).normalize().lerp(new THREE.Vector3(0,1,0),.35).normalize();
+  tmp.copy(base).lerp(alt,rnd()*o.mix);const shade=.75+.25*Math.max(0,(p.y-center.y)/(h-center.y+.01))+rnd()*.12;tmp.multiplyScalar(shade);
+  const b=pos.length/3;[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([u,v])=>{const c=new THREE.Vector3(u*s/2,v*s/2,0).applyQuaternion(q).add(p);pos.push(c.x,c.y,c.z);nor.push(nrm.x,nrm.y,nrm.z);uv.push((u+1)/2,(v+1)/2);col.push(tmp.r,tmp.g,tmp.b)});
+  idx.push(b,b+1,b+2,b,b+2,b+3)}
+ const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));lg.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));
+ lg.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));lg.setAttribute('color',new THREE.Float32BufferAttribute(col,3));lg.setIndex(idx);
+ const lm=new THREE.Mesh(lg,leafMat);lm.castShadow=lm.receiveShadow=true;lm.customDepthMaterial=leafMat.userData.depth;g.add(lm);
+ g.position.copy(W3(x,y,z));g.rotation.y=rnd()*6.3;return g}
+function mergeG(gs){let n=0;gs.forEach(g=>{g=g.toNonIndexed?g:g;});const ng=gs.map(g=>g.index?g.toNonIndexed():g);const pos=[],nor=[];ng.forEach(g=>{pos.push(...g.attributes.position.array);nor.push(...g.attributes.normal.array)});
+ const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));o.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));return o}
+
+function init(){
+ const mobile=matchMedia('(max-width:800px),(pointer:coarse)').matches;
+ const R=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));R.outputColorSpace=THREE.SRGBColorSpace;
+ R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=0.62;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;fig.prepend(R.domElement);
+ const S=new THREE.Scene();
+ /* céu físico e luz do sol (fim da manhã, sol ao norte) */
+ const sky=new Sky();sky.scale.setScalar(4000);const u=sky.material.uniforms;u.turbidity.value=3.2;u.rayleigh.value=2.2;u.mieCoefficient.value=.003;u.mieDirectionalG.value=.82;
+ const sunDir=new THREE.Vector3().setFromSphericalCoords(1,THREE.MathUtils.degToRad(90-52),THREE.MathUtils.degToRad(200));u.sunPosition.value.copy(sunDir);
+ /* fundo: céu azul com nuvens, desenhado em canvas (o céu físico fica só para a luz ambiente) */
+ {const c=document.createElement('canvas');c.width=2048;c.height=1024;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#2a64ad');gr.addColorStop(.7,'#5f9ad6');gr.addColorStop(.93,'#9cc3e6');gr.addColorStop(1,'#c4dbec');g.fillStyle=gr;g.fillRect(0,0,2048,1024);g.fillStyle='#c4dbec';g.fillRect(0,512,2048,512);
+  let sd=3;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;g.filter='blur(6px)';
+  for(let i=0;i<46;i++){const x=330+r()*1388,y=240+r()*250,w=60+r()*200,h=w*(.25+r()*.2);const k=1-(y-150)/400;for(let j=0;j<9;j++){g.fillStyle=`rgba(255,255,255,${.35+r()*.4})`;g.beginPath();g.ellipse(x+(r()-.5)*w,y+(r()-.5)*h*.6,w*(.25+r()*.35)*(.5+k*.6),h*(.4+r()*.4)*(.5+k*.6),0,0,Math.PI*2);g.fill()}
+   g.fillStyle='rgba(190,205,220,.35)';g.beginPath();g.ellipse(x,y+h*.25,w*.45,h*.2,0,0,Math.PI*2);g.fill()}
+  const bt=new THREE.CanvasTexture(c);bt.colorSpace=THREE.SRGBColorSpace;const dome=new THREE.Mesh(new THREE.SphereGeometry(1800,48,24),new THREE.MeshBasicMaterial({map:bt,side:THREE.BackSide,fog:false,color:new THREE.Color(1.15,1.15,1.15)}));dome.rotation.y=Math.PI;S.add(dome)}
+ const pm=new THREE.PMREMGenerator(R);const envS=new THREE.Scene();const sky2=sky.clone();envS.add(sky2);S.environment=pm.fromScene(envS,0.04).texture;S.environmentIntensity=.55;
+ S.fog=new THREE.Fog('#c9d7e2',180,700);
+ const hemi=new THREE.HemisphereLight(0xdfeeff,0x6f7a52,.35);S.add(hemi);
+ const sun=new THREE.DirectionalLight(0xfff1dc,3.4);const C=W3(86,50,0);sun.position.copy(C).addScaledVector(sunDir,160);sun.target.position.copy(C);S.add(sun,sun.target);
+ sun.castShadow=true;const sc=sun.shadow.camera;sc.left=-105;sc.right=105;sc.top=60;sc.bottom=-60;sc.near=40;sc.far=330;const sm=mobile?2048:4096;sun.shadow.mapSize.set(sm,sm);sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.035;sun.shadow.radius=3;
+ const cam=new THREE.PerspectiveCamera(42,1,0.08,3000);
+ const ctl=new OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*0.495;ctl.maxDistance=320;
+ /* chão em volta: grama */
+ const gm=new THREE.MeshStandardMaterial({color:'#7d9a55',roughness:1});detail(gm,'grass');
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(2400,2400),gm);ground.rotation.x=-Math.PI/2;ground.position.y=-0.02;ground.receiveShadow=true;S.add(ground);
+ const inL=new THREE.PointLight('#ffe2b8',9,7,1.6);inL.position.copy(W3(55.7,54,3.7));inL.visible=false;S.add(inL);
+ let comp=null,ao=null;
+ if(!mobile){comp=new EffectComposer(R);comp.addPass(new RenderPass(S,cam));ao=new GTAOPass(S,cam,fig.clientWidth,fig.clientHeight);ao.blendIntensity=.9;
+  ao.updateGtaoMaterial({radius:1.2,distanceExponent:1.4,thickness:1.5,scale:1.0,samples:16});ao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:6,rings:2,samples:16});comp.addPass(ao);comp.addPass(new OutputPass())}
+ const dl=new DRACOLoader();dl.setDecoderPath('draco/');dl.setDecoderConfig({type:'js'});
+ const gl=new GLTFLoader();gl.setDRACOLoader(dl);let model=null;
+ const size=()=>{const w=fig.clientWidth,h=fig.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(comp){comp.setSize(w,h)}};new ResizeObserver(size).observe(fig);size();
+ const V={geral:[[58,62,22],[86,0,-50]],entrada:[[-14,6,-49],[18,2,-49]],casa:[[49,4.2,-68],[54.5,3,-55]],sala:[[54.05,2.95,-56.35],[56.4,2.75,-52.6]]};
+ const G=()=>cam.aspect<1?[[10,175,60],[86,0,-50]]:V.geral;
+ let mode='geral',tween=null,path=null,pathT=0,showL=true;
+ const hint=document.getElementById('hint3d'),hintTxt=hint.textContent;
+ const walk={t:0,h:0,p:0,uy:0,up:0,drag:false,lx:0,ly:0,idle:0,poi:null,poiT:0,speed:1.3};
+ const phc=document.getElementById('phc'),phcI=document.getElementById('phcI'),phcT=document.getElementById('phcT'),phbig=document.getElementById('phbig'),phbI=document.getElementById('phbI');
+ const AER=new Set(['p50','p41','p25','p46','p27','p40']);
+ const SPOTS=(window.TOUR||[]).filter(t=>t[4]&&!AER.has(t[0])&&(window.TOUR_RL||new Set()).has(t[0])).map(t=>({id:t[0],n:t[2],v:new THREE.Vector3(t[4][0],0,-t[4][1]),d:new THREE.Vector3(t[4][2],0,-t[4][3]).normalize()}));
+ for(const q of SPOTS)if(q.id==='r11'){q.v.set(39,0,-61.5);q.d.set(1,0,.2).normalize()}
+ let spot=null,spotT=0,bigOpen=false,dismissed=null;
+ const showSpot=sp=>{spot=sp;spotT=0;if(!sp){phc.hidden=true;return}phcI.src='img/'+sp.id+'.jpg';phcI.alt=sp.n;phcT.textContent=sp.n;phc.hidden=false;phc.style.animation='none';void phc.offsetWidth;phc.style.animation=''};
+ document.getElementById('phcX').onclick=e=>{e.stopPropagation();dismissed=spot;phc.hidden=true};
+ document.getElementById('phcO').onclick=()=>{if(!spot)return;phbI.src='img/'+spot.id+'.jpg';phbI.alt=spot.n;phbig.hidden=false;bigOpen=true};
+ document.getElementById('phbX').onclick=()=>{phbig.hidden=true;bigOpen=false};
+ const POI=(window.EQ||[]).map(e=>({n:e[0],v:new THREE.Vector3(e[2],Math.min(e[4],4)*.6,-e[3])}));
+ function fly(p,t,d=1600){const a=cam.position.clone(),b=new THREE.Vector3(...p),ta=ctl.target.clone(),tb=new THREE.Vector3(...t),s=performance.now();tween=now=>{let f=Math.min(1,(now-s)/d);f=f<.5?2*f*f:1-(-2*f+2)**2/2;cam.position.lerpVectors(a,b,f);ctl.target.lerpVectors(ta,tb,f);if(f>=1)tween=null}}
+ const ray=new THREE.Raycaster();const gh=(x,y)=>{ray.set(new THREE.Vector3(x,40,-y),new THREE.Vector3(0,-1,0));const hs=model?ray.intersectObject(model,true):[];let h=0;for(const k of hs){if(k.point.y<2.6){h=k.point.y;break}}return h};
+ document.getElementById('sair').onclick=()=>setMode('geral');
+ function setMode(m){mode=m;document.getElementById('sair').hidden=m!=='passeio';ctl.autoRotate=m==='girar';ctl.autoRotateSpeed=.6;path=null;
+  document.querySelectorAll('#views [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===m));
+  if(m==='geral'||m==='girar')fly(...G());
+  if(m==='entrada')fly(...V.entrada);
+  if(m==='casa')fly(...(cam.aspect<1?[[46,6,-76],V.casa[1]]:V.casa));
+  inL.visible=m==='sala';if(m==='sala'){tween=null;cam.position.set(...V.sala[0]);const d=new THREE.Vector3(...V.sala[1]).sub(cam.position).normalize().multiplyScalar(.4);ctl.target.copy(cam.position).add(d)}
+  if(m==='passeio'){path=buildPath();pathT=0;walk.t=0;walk.h=0;walk.p=0;walk.uy=0;walk.up=0;walk.poi=null;cam.fov=62;cam.updateProjectionMatrix();ctl.enabled=false}else{ctl.enabled=true;cam.fov=m==='sala'?68:42;cam.updateProjectionMatrix();hint.textContent=hintTxt;showSpot(null);dismissed=null;phbig.hidden=true;bigOpen=false}}
+ function buildPath(){const w=(sx,sy)=>[sx*0.09683-1,49.87-(sy-300)*0.09683];const pts=[];
+  const line=(a,b,n)=>{for(let i=0;i<n;i++){const f=i/n;pts.push(w(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f))}};
+  const arc=(cx,cy,r,a0,a1,n)=>{for(let i=0;i<n;i++){const a=a0+(a1-a0)*i/n;pts.push(w(cx+r*Math.cos(a),cy+r*Math.sin(a)))}};
+  line([450,183],[690,183],10);line([690,183],[1140,420],20);line([1140,420],[1548,420],16);arc(1548,301,119,Math.PI/2,-Math.PI/2,24);
+  line([1548,182],[1140,182],16);line([1140,182],[690,420],20);line([690,420],[450,420],10);arc(445,301,119,Math.PI/2,Math.PI*1.5,24);
+  const off=pts.map((q,i)=>{const a=pts[(i-1+pts.length)%pts.length],b=pts[(i+1)%pts.length];let dx=b[0]-a[0],dy=b[1]-a[1];const l=Math.hypot(dx,dy)||1;return [q[0]+dy/l*0.75,q[1]-dx/l*0.75]});
+  const v=off.map(([x,y])=>new THREE.Vector3(x,.97+.012*Math.max(0,Math.min(100,x-6)),-y));const c=new THREE.CatmullRomCurve3(v,true,'catmullrom',0.3);c.len=c.getLength();return c}
+ document.querySelectorAll('#views [data-v]').forEach(b=>b.onclick=()=>setMode(b.dataset.v));
+ document.getElementById('bLbl').onclick=e=>{showL=!showL;e.currentTarget.setAttribute('aria-pressed',showL);lbls.hidden=!showL};
+ R.domElement.addEventListener('pointerdown',e=>{tween=null;if(mode==='girar'){ctl.autoRotate=false}if(mode==='passeio'){walk.drag=true;walk.lx=e.clientX;walk.ly=e.clientY;R.domElement.setPointerCapture?.(e.pointerId)}});
+ R.domElement.addEventListener('pointermove',e=>{if(mode!=='passeio'||!walk.drag)return;walk.uy+=(e.clientX-walk.lx)*-0.005;walk.up+=(e.clientY-walk.ly)*-0.004;walk.uy=Math.max(-2.6,Math.min(2.6,walk.uy));walk.up=Math.max(-.7,Math.min(.6,walk.up));walk.lx=e.clientX;walk.ly=e.clientY;walk.idle=0});
+ for(const ev of ['pointerup','pointercancel','pointerleave'])R.domElement.addEventListener(ev,()=>{walk.drag=false});
+ const L=(window.EQ||[]).map((e,i)=>{const d=document.createElement('div');d.className='lbl';d.textContent=e[0];if(e[0]==='Casa do Autista')d.classList.add('dst');lbls.append(d);return [d,new THREE.Vector3(e[2],e[4],-e[3])]});
+ /* materiais: a cor vem nos vértices; o nome diz o tipo de superfície */
+ function dressModel(m){m.traverse(o=>{if(!o.isMesh)return;o.castShadow=true;o.receiveShadow=true;const mt=o.material,k=mt.name;mt.side=THREE.DoubleSide;mt.metalness=0;mt.roughness=.85;mt.envMapIntensity=.6;
+  if(k.startsWith('trans')){mt.transparent=true;mt.opacity=+k.slice(6);mt.depthWrite=false;mt.roughness=.12;o.castShadow=false}
+  else if(k==='glass'){mt.roughness=.06;mt.metalness=.35;mt.envMapIntensity=1.6}
+  else if(k==='darkglass'){mt.roughness=.08;mt.metalness=.3;mt.envMapIntensity=1.5}
+  else if(k==='metal'){mt.metalness=.35;mt.roughness=.45}
+  else if(k==='tex:ceu'){mt.emissive=new THREE.Color('#fff');mt.emissiveMap=mt.map;mt.emissiveIntensity=.8;o.castShadow=false}
+  else if(k.startsWith('tex')){mt.polygonOffset=true;mt.polygonOffsetFactor=-2;mt.polygonOffsetUnits=-2;mt.map.anisotropy=8}
+  else if(k==='grass'){mt.roughness=1;mt.color.setScalar(.72);detail(mt,'grass')}
+  else if(k==='asphalt'){mt.roughness=.93;detail(mt,'asphalt')}
+  else detail(mt,{concrete:'concrete',soil:'soil',wood:'wood'}[k]||'any')})}
+ /* bandeiras da Prefeitura: Brasil, Santa Catarina e Criciúma */
+ function addFlags(){const t=new THREE.TextureLoader().load('img/flags.png',()=>{R.shadowMap.needsUpdate=true});t.colorSpace=THREE.SRGBColorSpace;const pm=new THREE.MeshStandardMaterial({color:'#eef0f2',metalness:.3,roughness:.4}),gz=2.02;
+  [[51.75,20],[49.85,229],[47.95,441]].forEach(([y,px])=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(.045,.055,7.2,14),pm);p.position.copy(W3(96.3,y,gz+3.6));const b=new THREE.Mesh(new THREE.SphereGeometry(.085,16,12),pm);b.position.copy(W3(96.3,y,gz+7.25));p.castShadow=b.castShadow=true;S.add(p,b);
+   const w=192,g=new THREE.PlaneGeometry(1.75,1.75*205/w,16,1),q=g.attributes.position,u=g.attributes.uv;for(let i=0;i<q.count;i++){const s=(q.getX(i)+.875)/1.75;q.setZ(i,Math.sin(s*7)*.09*s);u.setXY(i,(px+u.getX(i)*w)/660,1-(34+(1-u.getY(i))*205)/240)}g.computeVertexNormals();
+   const f=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:t,alphaTest:.5,side:THREE.DoubleSide,roughness:.9}));f.rotation.y=-Math.PI/2;f.position.copy(W3(96.3,y-.05-.875,gz+7.05-1.75*205/w/2));f.castShadow=true;S.add(f)})}
+ /* árvores: as 5 preservadas + as árvores dos canteiros hexagonais (como nas renders) */
+ function addTrees(){let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const tex=leafTex();
+  const mk=()=>{const m=new THREE.MeshStandardMaterial({map:tex,alphaTest:.5,side:THREE.DoubleSide,vertexColors:true,roughness:.85,color:'#ffffff'});
+   m.userData.depth=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:tex,alphaTest:.5});return m};
+  const lm=mk(),bark=barkMat();
+  const big=[[17,56.47,1.0],[17,42.37,1.0],[110.6,54.07,2.1],[110.6,44.47,2.1],[121.3,44.47,2.1]];
+  for(const [x,y,z] of big)S.add(makeTree(rnd,x,y,z,{h:12+rnd()*2,r:5.2,t:.38,b:7,n:2600,s:1.5,c:['#2f5a22','#6d8d34'],mix:.7},lm,bark));
+  const pl=[[28.15,37.8,1.2],[27.45,43.1,1.2],[27.45,55.8,1.2],[22.35,62.9,1.1],[35.65,51.8,1.2],[77.25,62.1,1.8],[104.95,62.6,2.1],[74.35,37.6,1.7],[102.75,37.1,2.1],[157.05,61.9,2.1],[155.45,52.2,2.1],[155.35,47.1,2.1],[157.05,37.3,2.1],[22.35,37.1,1.1],[9.55,54.0,0.9]];
+  const ipe=[2,6,9,10,14],jac=[5,8];
+  pl.forEach(([x,y,z],i)=>{const sp=ipe.includes(i)?{c:['#e8b51e','#f4d03f'],mix:.8}:jac.includes(i)?{c:['#6a5aa8','#8b78c9'],mix:.8}:{c:['#3c6a28','#7c9b3c'],mix:.8};
+   S.add(makeTree(rnd,x,y,z+.45,{h:6.5+rnd()*1.8,r:2.8,t:.42,b:5,n:1100,s:1.05,...sp},lm,bark))})}
+ fetch('model.b64.txt').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const b=atob(t.trim()),u8=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u8[i]=b.charCodeAt(i);gl.parse(u8.buffer,'',g=>{model=g.scene;model.rotation.x=-Math.PI/2;
+  dressModel(model);S.add(model);model.updateMatrixWorld(true);addTrees();addFlags();R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;
+  load.hidden=true;const g0=G();cam.position.set(...g0[0]);ctl.target.set(...g0[1]);ctl.update();window.__modo=setMode;if(window.__pedido)setMode(window.__pedido);window.__ready=true},
+  ()=>fail())}).catch(()=>fail());
+ const fail=()=>{load.textContent='Não foi possível carregar a maquete. Recarregue a página.'};
+ window.__view=(p,t)=>{tween=null;path=null;cam.position.set(...p);ctl.target.set(...t);ctl.update()};
+ const tmp=new THREE.Vector3();let last=performance.now();
+ R.setAnimationLoop(now=>{const dt=Math.min(.05,(now-last)/1000);last=now;if(!visible||!model)return;
+  if(tween)tween(now);
+  if(path){walk.t+=dt;walk.idle+=dt;
+   const p=path.getPointAt(pathT),f=path.getPointAt((pathT+5/path.len)%1).sub(p);f.y=0;f.normalize();
+   /* procura algo interessante por perto para olhar */
+   const eye=p.y+1.2;let best=null,bd=1e9;
+   for(const o of POI){const dx=o.v.x-p.x,dz=o.v.z-p.z,d=Math.hypot(dx,dz);if(d>17||d<2.5)continue;const a=Math.atan2(f.x*dz-f.z*dx,f.x*dx+f.z*dz);if(Math.abs(a)>1.9)continue;const sc=d+Math.abs(a)*3;if(sc<bd){bd=sc;best=o}}
+   if(best!==walk.poi&&(walk.poiT>2.5||!walk.poi||!best)){walk.poi=best;walk.poiT=0;hint.textContent=best?'Passando por: '+best.n:'Arraste para olhar em volta'}walk.poiT+=dt;
+   let th,tp;
+   if(walk.poi&&walk.poiT<6){const dx=walk.poi.v.x-p.x,dz=walk.poi.v.z-p.z,d=Math.hypot(dx,dz);th=Math.atan2(-(f.x*dz-f.z*dx),f.x*dx+f.z*dz);th=Math.max(-.5,Math.min(.5,th));tp=0}
+   else{th=0;tp=0}
+   const k=Math.min(1,dt*.55);walk.h+=(th-walk.h)*k;walk.p+=(tp-walk.p)*k;
+   if(!walk.drag&&walk.idle>1.5){const dk=Math.exp(-dt*1.1);walk.uy*=dk;walk.up*=dk}
+   /* ritmo de passo: mais devagar quando está olhando para o lado */
+   {let near=null,nd=1e9;for(const sp of SPOTS){const d=Math.hypot(sp.v.x-p.x,sp.v.z-p.z);if(d<9&&d<nd&&sp.d.dot(f)>-.35){nd=d;near=sp}}
+    spotT+=dt;if(near!==dismissed&&dismissed&&!near)dismissed=null;if(near&&near!==spot&&near!==dismissed){dismissed=null;showSpot(near)}else if(!near&&spot&&spotT>7)showSpot(null)}
+   const want=bigOpen?0:walk.drag?1:2.1;walk.speed+=(want-walk.speed)*Math.min(1,dt*1.2);
+   pathT=(pathT+dt*walk.speed/path.len)%1;
+   const step=walk.t*walk.speed*2.6;const bob=0,sway=0;
+   const right=new THREE.Vector3(-f.z,0,f.x);
+   cam.position.set(p.x,eye+bob,p.z).addScaledVector(right,sway);
+   const yaw=walk.h+walk.uy,pit=walk.p+walk.up-bob*.3;
+   const dir=f.clone().applyAxisAngle(new THREE.Vector3(0,1,0),yaw);dir.y=Math.tan(pit);
+   ctl.target.copy(cam.position).add(dir);cam.lookAt(ctl.target)}
+  else ctl.update();
+  if(comp)comp.render();else R.render(S,cam);
+  lbls.style.opacity=mode==='sala'?0:1;if(showL){const w=fig.clientWidth,h=fig.clientHeight;for(const [d,v] of L){tmp.copy(v).project(cam);const vis=tmp.z<1&&tmp.x>-1.1&&tmp.x<1.1&&tmp.y>-1.1&&tmp.y<1.1&&cam.position.distanceTo(v)<(cam.position.y>18?400:38);d.style.display=vis?'block':'none';if(vis){d.style.left=(tmp.x*.5+.5)*w+'px';d.style.top=(-tmp.y*.5+.5)*h+'px'}}}
+ });
+}
+</script>
+<script>
+/* contador de acessos: só conta no endereço do QR code */
+if(location.hostname==='vzjunior.github.io'){
+ const g=document.createElement('script');g.async=true;g.dataset.goatcounter='https://crescidade.goatcounter.com/count';g.src='https://gc.zgo.at/count.js';document.body.append(g);
+ const ja={},ev=(id,t)=>{if(ja[id]||!window.goatcounter?.count)return;ja[id]=1;window.goatcounter.count({path:id,title:t,event:true})};
+ const on=(q,e,id,t)=>document.querySelector(q)?.addEventListener(e,()=>ev(id,t));
+ on('#filmV','play','video-passeio','Assistiu ao passeio em vídeo');on('#vmV','play','video-passeio','Assistiu ao passeio em vídeo');
+ for(const q of ['#goTour','#bPlay','#bNext','#map'])on(q,'click','visita-guiada','Usou a visita guiada');
+ on('#fig3d','pointerdown','maquete-3d','Mexeu na maquete 3D');on('[data-v=passeio]','click','caminhar-3d','Caminhou em 3D');
+}
+</script>
+</body></html>
