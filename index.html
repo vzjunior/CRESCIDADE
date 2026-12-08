@@ -134,6 +134,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--tocar);outline-offs
 .sair{position:absolute;left:12px;bottom:12px;z-index:5;min-height:46px;border:0;border-radius:999px;padding:0 18px;background:#d9413a;color:#fff;font:800 15px var(--sans);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .fechar{left:12px;bottom:12px!important;top:auto!important;background:rgba(20,20,18,.82);font-size:14px;min-height:44px}
 .fig3d.capa{background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.45)),url(img/capa3d.jpg) center/cover}.fig3d.capa .load3d{color:#fff;align-content:center;gap:14px;z-index:4;pointer-events:none}.fig3d.capa .views{z-index:5}
+.wctl{display:none;position:absolute;left:12px;right:12px;bottom:12px;z-index:5;align-items:center;gap:8px;padding:8px 16px 8px 10px;border-radius:16px;background:rgba(20,20,18,.84);color:#fff;max-width:720px;margin:0 auto}
+.fig3d.anda .wctl{display:flex}.fig3d.anda .hint3d,.fig3d.anda .fechar{display:none}.fig3d.anda .phc{bottom:88px}.fig3d.anda .sair{bottom:88px}
+.wctl button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer}.wctl .wp{background:var(--cream);color:#1d1c1a}.wctl svg{width:22px;height:22px}
+.wctl label{flex:1;min-width:0}.wctl span{display:block;font:700 14px var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wctl input{display:block;width:100%;height:24px;margin:0;accent-color:#f2b84b;cursor:pointer;touch-action:none}
 .abrir3d{display:none}.fig3d.capa .abrir3d{display:block;pointer-events:auto;min-height:54px;border:0;border-radius:999px;padding:0 26px;background:var(--cream);color:#1d1c1a;font:800 17px var(--sans);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .hint3d{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(20,20,18,.66);color:#fff;font-size:13px;padding:6px 12px;border-radius:999px;z-index:3;white-space:nowrap;pointer-events:none}
 @media(max-width:600px){.lbl{font-size:10.5px;padding:3px 7px}.hint3d{display:none}}
@@ -161,7 +165,7 @@ td:last-child{font-weight:600}
 .foot{background:var(--night);color:#a9a296;font-size:14px;padding:22px max(5vw,16px) calc(22px + env(safe-area-inset-bottom,0px))}
 .foot .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .foot b{color:#f4ecdc}
-@media(max-width:700px){.sair{bottom:auto;top:66px}.views{flex-wrap:nowrap;overflow-x:auto;left:0;right:0;padding:0 12px 8px;scrollbar-width:none}.views button{flex:none}.hero::after{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.1) 16%,rgba(0,0,0,.62) 38%,rgba(0,0,0,.86))}}
+@media(max-width:700px){.sair,.fig3d.anda .sair{bottom:auto;top:66px}.views{flex-wrap:nowrap;overflow-x:auto;left:0;right:0;padding:0 12px 8px;scrollbar-width:none}.views button{flex:none}.hero::after{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.1) 16%,rgba(0,0,0,.62) 38%,rgba(0,0,0,.86))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head><body>
@@ -220,7 +224,7 @@ td:last-child{font-weight:600}
 
 <section class="band" id="maquete"><div class="in">
  <h2>A maquete em 3D</h2>
- <p class="lede">O modelo do SketchUp, inteiro. Arraste para girar, use dois dedos ou a rodinha para aproximar. “Passeio pelas ruas” abre o vídeo do passeio; em “Caminhar em 3D”, você anda pelo oito na altura de uma criança e pode olhar em volta.</p>
+ <p class="lede">O modelo do SketchUp, inteiro. Arraste para girar, use dois dedos ou a rodinha para aproximar. “Passeio pelas ruas” abre o vídeo do passeio; em “Caminhar em 3D”, você anda pelo oito na altura de uma criança e pode olhar em volta, pausar e pular de um lugar para outro.</p>
  <div class="fig3d" id="fig3d">
   <div class="views" id="views">
    <button type="button" data-v="geral" aria-pressed="true">Vista geral</button>
@@ -237,6 +241,7 @@ td:last-child{font-weight:600}
   <div class="phc" id="phc" hidden><button type="button" class="phcO" id="phcO" aria-label="Abrir a imagem grande"><img id="phcI" alt=""><span><small>Como fica de verdade</small><b id="phcT"></b></span></button><button type="button" class="phcX" id="phcX" aria-label="Fechar a imagem">✕</button></div>
   <div class="phbig" id="phbig" hidden><img id="phbI" alt=""><button type="button" id="phbX">✕ Voltar ao passeio</button></div>
   <button type="button" class="sair" id="sair" hidden>✕ Sair da caminhada</button>
+  <div class="wctl" id="wctl"><button type="button" id="wPrev" aria-label="Voltar ao lugar anterior"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button type="button" id="wPlay" class="wp" aria-label="Pausar a caminhada"><svg viewBox="0 0 24 24" fill="currentColor"><path id="wIco" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button><button type="button" id="wNext" aria-label="Ir ao próximo lugar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button><label><span id="wNome"></span><input type="range" id="wBar" min="0" max="1000" value="0" aria-label="Ponto do percurso"></label></div>
   <div class="hint3d" id="hint3d">Arraste para girar · role para aproximar</div>
  </div>
 </div></section>
@@ -486,7 +491,7 @@ function init(){
   ao.updateGtaoMaterial({radius:1.2,distanceExponent:1.4,thickness:1.5,scale:1.0,samples:16});ao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:6,rings:2,samples:16});comp.addPass(ao);comp.addPass(new OutputPass())}
  let model=null,dead=false;
  const size=()=>{const w=fig.clientWidth,h=fig.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(comp){comp.setSize(w,h)}};const ro=new ResizeObserver(size);ro.observe(fig);size();
- close3d=()=>{dead=true;close3d=null;if(mode==='passeio')setMode('geral');R.setAnimationLoop(null);ro.disconnect();ctl.dispose();S.traverse(o=>{o.geometry?.dispose();if(o.material){o.material.map?.dispose();o.material.dispose()}});sun.shadow.map?.dispose();R.domElement.remove();R.dispose();R.forceContextLoss();model=null;window.__ready=false};
+ close3d=()=>{dead=true;close3d=null;if(mode==='passeio')setMode('geral');R.setAnimationLoop(null);fig.classList.remove('anda');ro.disconnect();ctl.dispose();S.traverse(o=>{o.geometry?.dispose();if(o.material){o.material.map?.dispose();o.material.dispose()}});sun.shadow.map?.dispose();R.domElement.remove();R.dispose();R.forceContextLoss();model=null;window.__ready=false};
  R.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();if(!dead)fail()});
  const V={geral:[[58,62,22],[86,0,-50]],entrada:[[-14,6,-49],[18,2,-49]],casa:[[49,4.2,-68],[54.5,3,-55]],sala:[[54.05,2.95,-56.35],[56.4,2.75,-52.6]]};
  const G=()=>cam.aspect<1?[[-60,150,-50.5],[66,0,-50.5]]:V.geral;
@@ -506,13 +511,28 @@ function init(){
  function fly(p,t,d=1600){const a=cam.position.clone(),b=new THREE.Vector3(...p),ta=ctl.target.clone(),tb=new THREE.Vector3(...t),s=performance.now();tween=now=>{let f=Math.min(1,(now-s)/d);f=f<.5?2*f*f:1-(-2*f+2)**2/2;cam.position.lerpVectors(a,b,f);ctl.target.lerpVectors(ta,tb,f);if(f>=1)tween=null}}
  const ray=new THREE.Raycaster();const gh=(x,y)=>{ray.set(new THREE.Vector3(x,40,-y),new THREE.Vector3(0,-1,0));const hs=model?ray.intersectObject(model,true):[];let h=0;for(const k of hs){if(k.point.y<2.6){h=k.point.y;break}}return h};
  document.getElementById('sair').onclick=()=>setMode('geral');
- function setMode(m){mode=m;document.getElementById('sair').hidden=m!=='passeio';ctl.autoRotate=m==='girar';ctl.autoRotateSpeed=.6;path=null;
+ function setMode(m){mode=m;fig.classList.toggle('anda',m==='passeio');document.getElementById('sair').hidden=m!=='passeio';ctl.autoRotate=m==='girar';ctl.autoRotateSpeed=.6;path=null;
   document.querySelectorAll('#views [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===m));
   if(m==='geral'||m==='girar')fly(...G());
   if(m==='entrada')fly(...V.entrada);
   if(m==='casa')fly(...(cam.aspect<1?[[46,6,-76],V.casa[1]]:V.casa));
   inL.visible=m==='sala';if(m==='sala'){tween=null;cam.position.set(...V.sala[0]);const d=new THREE.Vector3(...V.sala[1]).sub(cam.position).normalize().multiplyScalar(.4);ctl.target.copy(cam.position).add(d)}
-  if(m==='passeio'){path=buildPath();pathT=0;walk.t=0;walk.h=0;walk.p=0;walk.uy=0;walk.up=0;walk.poi=null;cam.fov=62;cam.updateProjectionMatrix();ctl.enabled=false}else{ctl.enabled=true;cam.fov=m==='sala'?68:42;cam.updateProjectionMatrix();hint.textContent=hintTxt;showSpot(null);dismissed=null;phbig.hidden=true;bigOpen=false}}
+  if(m==='passeio'){path=buildPath();stops=mkStops();pathT=0;jump=null;walk.focus=null;nome('Arraste para olhar em volta');pausa(false);walk.t=0;walk.h=0;walk.p=0;walk.uy=0;walk.up=0;walk.poi=null;cam.fov=62;cam.updateProjectionMatrix();ctl.enabled=false}else{ctl.enabled=true;cam.fov=m==='sala'?68:42;cam.updateProjectionMatrix();hint.textContent=hintTxt;showSpot(null);dismissed=null;phbig.hidden=true;bigOpen=false}}
+ /* controles da caminhada: pausar, pular de lugar em lugar e arrastar a barra */
+ let stops=[],jump=null,paused=false,barra=false;const wB=document.getElementById('wBar'),wN=document.getElementById('wNome');
+ const nome=t=>{wN.textContent=t};
+ const pausa=v=>{paused=v;document.getElementById('wIco').setAttribute('d',v?'M7 4v16l13-8z':'M6 4h4v16H6zM14 4h4v16h-4z');document.getElementById('wPlay').setAttribute('aria-label',v?'Continuar a caminhada':'Pausar a caminhada')};
+ /* de onde ver melhor a fachada */
+ const VP={Prefeitura:[86,50]},LG={'Farmácia':3,Detran:3,Correios:3,Mercado:3,'Polícia':3,Escola:3,'Casa do Autista':3};
+ function mkStops(){const a=[],N=600,q=Array.from({length:N},(_,i)=>path.getPointAt(i/N));
+  for(const o of POI){if(o.n==='Caminho Arco-Íris')continue;let b=0,d=1e9;q.forEach((p,i)=>{const e=Math.hypot(p.x-o.v.x,p.z-o.v.z);if(e<d){d=e;b=i}});const v=VP[o.n];if(v){d=1e9;q.forEach((p,i)=>{const z=q[(i+4)%N],e=Math.hypot(p.x-v[0],p.z+v[1])+((z.x-p.x)*(o.v.x-p.x)+(z.z-p.z)*(o.v.z-p.z)>0?0:50);if(e<d){d=e;b=i}});a.push({o,n:o.n,t:b/N})}else if(d<18)a.push({o,n:o.n,t:(b/N-(LG[o.n]||5)/path.len+1)%1})}
+  return a.sort((x,y)=>x.t-y.t)}
+ const pula=d=>{if(!path)return;const n=stops.length;let i;
+  if(walk.focus)i=stops.indexOf(walk.focus)+d;else{const e=1.5/path.len;i=stops.findIndex(x=>x.t>pathT+(d>0?e:-e));if(i<0)i=n;if(d<0)i--}
+  const st=stops[(i+n)%n];let q=st.t-pathT;q-=Math.round(q);
+  jump={a:pathT,b:pathT+q,s:walk.t,d:Math.min(2.2,.7+Math.abs(q)*path.len/22)};walk.focus=st;walk.ft=0;walk.uy=walk.up=0;nome(st.n)};
+ document.getElementById('wPrev').onclick=()=>pula(-1);document.getElementById('wNext').onclick=()=>pula(1);document.getElementById('wPlay').onclick=()=>pausa(!paused);
+ wB.oninput=()=>{barra=true;jump=null;walk.focus=null;pathT=Math.min(.999,wB.value/1000);let b=stops[0],m=9;for(const x of stops){let q=x.t-pathT;q=Math.abs(q-Math.round(q));if(q<m){m=q;b=x}}nome(b.n)};wB.onchange=()=>{barra=false};
  function buildPath(){const w=(sx,sy)=>[sx*0.09683-1,49.87-(sy-300)*0.09683];const pts=[];
   const line=(a,b,n)=>{for(let i=0;i<n;i++){const f=i/n;pts.push(w(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f))}};
   const arc=(cx,cy,r,a0,a1,n)=>{for(let i=0;i<n;i++){const a=a0+(a1-a0)*i/n;pts.push(w(cx+r*Math.cos(a),cy+r*Math.sin(a)))}};
@@ -576,22 +596,26 @@ function init(){
  R.setAnimationLoop(now=>{const dt=Math.min(.05,(now-last)/1000);last=now;if(!visible||!model)return;
   if(tween)tween(now);
   if(path){walk.t+=dt;walk.idle+=dt;
+   if(jump){let f=Math.min(1,(walk.t-jump.s)/jump.d);const g=f*f*(3-2*f);pathT=((jump.a+(jump.b-jump.a)*g)%1+1)%1;if(f>=1)jump=null}
+   if(walk.focus&&!jump&&!paused&&(walk.ft+=dt)>3.5){walk.poi=walk.focus.o;walk.poiT=0;walk.focus=null}
+   if(!barra)wB.value=Math.round(pathT*1000);
    const p=path.getPointAt(pathT),f=path.getPointAt((pathT+5/path.len)%1).sub(p);f.y=0;f.normalize();
    /* procura algo interessante por perto para olhar */
    const eye=p.y+1.2;let best=null,bd=1e9;
    for(const o of POI){const dx=o.v.x-p.x,dz=o.v.z-p.z,d=Math.hypot(dx,dz);if(d>17||d<2.5)continue;const a=Math.atan2(f.x*dz-f.z*dx,f.x*dx+f.z*dz);if(Math.abs(a)>1.9)continue;const sc=d+Math.abs(a)*3;if(sc<bd){bd=sc;best=o}}
-   if(best!==walk.poi&&(walk.poiT>2.5||!walk.poi||!best)){walk.poi=best;walk.poiT=0;hint.textContent=best?'Passando por: '+best.n:'Arraste para olhar em volta'}walk.poiT+=dt;
-   let th,tp;
-   if(walk.poi&&walk.poiT<6){const dx=walk.poi.v.x-p.x,dz=walk.poi.v.z-p.z,d=Math.hypot(dx,dz);th=Math.atan2(-(f.x*dz-f.z*dx),f.x*dx+f.z*dz);th=Math.max(-.5,Math.min(.5,th));tp=0}
+   if(best!==walk.poi&&(walk.poiT>2.5||!walk.poi||!best)){walk.poi=best;walk.poiT=0;if(!walk.focus)nome(best?best.n:'Arraste para olhar em volta')}walk.poiT+=dt;
+   let th,tp,ts=0;
+   if(walk.focus){const o=walk.focus.o,dx=o.v.x-p.x,dz=o.v.z-p.z,m=LG[o.n]?1.4:1.1;th=Math.max(-m,Math.min(m,Math.atan2(-(f.x*dz-f.z*dx),f.x*dx+f.z*dz)));tp=LG[o.n]?.12:0;if(LG[o.n])ts=Math.sign(th)*(o.n==='Escola'?2:3.4)}
+   else if(walk.poi&&walk.poiT<6){const dx=walk.poi.v.x-p.x,dz=walk.poi.v.z-p.z,d=Math.hypot(dx,dz);th=Math.atan2(-(f.x*dz-f.z*dx),f.x*dx+f.z*dz);th=Math.max(-.5,Math.min(.5,th));tp=0}
    else{th=0;tp=0}
-   const k=Math.min(1,dt*.55);walk.h+=(th-walk.h)*k;walk.p+=(tp-walk.p)*k;
-   if(!walk.drag&&walk.idle>1.5){const dk=Math.exp(-dt*1.1);walk.uy*=dk;walk.up*=dk}
+   const k=Math.min(1,dt*(walk.focus?2.2:.55));walk.h+=(th-walk.h)*k;walk.p+=(tp-walk.p)*k;walk.sd=(walk.sd||0)+(ts-(walk.sd||0))*Math.min(1,dt*2);
+   if(!walk.drag&&!paused&&walk.idle>1.5){const dk=Math.exp(-dt*1.1);walk.uy*=dk;walk.up*=dk}
    /* ritmo de passo: mais devagar quando está olhando para o lado */
    {let near=null,nd=1e9;for(const sp of SPOTS){const d=Math.hypot(sp.v.x-p.x,sp.v.z-p.z);if(d<9&&d<nd&&sp.d.dot(f)>-.35){nd=d;near=sp}}
     spotT+=dt;if(near!==dismissed&&dismissed&&!near)dismissed=null;if(near&&near!==spot&&near!==dismissed){dismissed=null;showSpot(near)}else if(!near&&spot&&spotT>7)showSpot(null)}
-   const want=bigOpen?0:walk.drag?1:2.1;walk.speed+=(want-walk.speed)*Math.min(1,dt*1.2);
-   pathT=(pathT+dt*walk.speed/path.len)%1;
-   const step=walk.t*walk.speed*2.6;const bob=0,sway=0;
+   const want=bigOpen||paused||barra?0:walk.drag?1:walk.focus?1.2:2.1;walk.speed+=(want-walk.speed)*Math.min(1,dt*(want?1.2:6));
+   if(!jump&&!barra)pathT=(pathT+dt*walk.speed/path.len)%1;
+   const step=walk.t*walk.speed*2.6;const bob=0,sway=walk.sd;
    const right=new THREE.Vector3(-f.z,0,f.x);
    cam.position.set(p.x,eye+bob,p.z).addScaledVector(right,sway);
    const yaw=walk.h+walk.uy,pit=walk.p+walk.up-bob*.3;
